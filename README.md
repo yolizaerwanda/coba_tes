@@ -1,233 +1,58 @@
-# Dokumentasi Sistem Manajemen Employee
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Aplikasi **CRUD Employee** berbasis **Laravel (Backend)** dan **HTML + Vanilla JS (Frontend)** untuk mengelola data karyawan meliputi nama, alamat, dan divisi.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
----
+## About Laravel
 
-## Struktur Proyek
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-```
-internship_task/
-├── app/
-│   ├── Http/
-│   │   └── Controllers/
-│   │       └── EmployeeController.php
-│   └── Models/
-│       └── Employee.php
-├── bootstrap/
-│   ├── app.php
-├── database/
-│   └── migrations/
-│       └── 2026_05_04_075022_create_employees_table.php
-├── resources/
-│   ├── css/
-│   │   └── app.css
-│   ├── js/
-│   │   └── app.js
-│   └── views/
-│       └── employee.blade.php
-├── routes/
-│   ├── api.php
-│   └── web.php
-├── .env
-└── README.md
-```
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
----
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Persyaratan Sistem
+## Learning Laravel
 
-| Kebutuhan | Versi |
-|---|---|
-| PHP | >= 8.3 |
-| Composer | >= 2.9.7 |
-| NPM | >= 2.9.7 |
-| MySQL / MariaDB | >= 8.0 |
-| Browser | Chrome / Firefox / Edge |
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
----
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## 🚀 Cara Menjalankan Aplikasi
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-### 1. Clone / Siapkan Project
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
-# Jika menggunakan git
-git clone <url-repository>
-cd <nama-folder-project>
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-### 2. Install Dependensi Laravel
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-```bash
-composer install
-```
+## Contributing
 
-### 3. Konfigurasi Environment
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-Salin file `.env.example` menjadi `.env`:
+## Code of Conduct
 
-```bash
-cp .env.example .env
-```
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-Lalu buka file `.env` dan sesuaikan konfigurasi database:
+## Security Vulnerabilities
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=employee_db
-DB_USERNAME=root
-DB_PASSWORD=
-```
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-### 4. Generate Application Key
+## License
 
-```bash
-php artisan key:generate
-```
-
-### 5. Buat Database
-
-Buat database baru di MySQL sesuai nama yang diisi di `.env`:
-
-```sql
-CREATE DATABASE employee_db;
-```
-
-### 6. Jalankan Migrasi Database
-
-```bash
-php artisan migrate
-```
-
-Perintah ini akan membuat tabel `employees` secara otomatis dengan struktur berikut:
-
-| Kolom | Tipe | Keterangan |
-|---|---|---|
-| id | Integer | Primary Key, Auto Increment |
-| nama | String | Nama karyawan |
-| alamat | Text | Alamat domisili |
-| divisi | Enum | `KASIR`, `KOKI`, `WAITER` |
-| created_at | Timestamp | Otomatis |
-| updated_at | Timestamp | Otomatis |
-
-### 7. Jalankan Server Laravel
-
-```bash
-php artisan serve
-```
-
-Server akan berjalan di: **`http://127.0.0.1:8000`**
-
-### 8. Buka Frontend
-
-Buka file `public/index.html` langsung di browser, atau akses melalui:
-
-```
-http://127.0.0.1:8000
-```
-
-> **Catatan:** Pastikan server Laravel tetap berjalan saat menggunakan frontend, karena frontend mengonsumsi API dari Laravel.
-
----
-
-## 🔌 API Endpoint Employee
-
-Base URL: `http://127.0.0.1:8000/api`
-
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| GET | `/api/employees` | Ambil semua data employee |
-| GET | `/api/employees/{id}` | Ambil satu data employee berdasarkan ID |
-| POST | `/api/employees` | Tambah data employee baru |
-| PUT | `/api/employees/{id}` | Perbarui data employee |
-| DELETE | `/api/employees/{id}` | Hapus data employee |
-
-### Contoh Request Body (POST / PUT)
-
-```json
-{
-    "nama": "Budi Santoso",
-    "alamat": "Jl. Merdeka No. 10, Jakarta",
-    "divisi": "KASIR"
-}
-```
-
-### Contoh Response Sukses (200 / 201)
-
-```json
-{
-    "id": 1,
-    "nama": "Budi Santoso",
-    "alamat": "Jl. Merdeka No. 10, Jakarta",
-    "divisi": "KASIR",
-    "created_at": "2024-01-01T00:00:00.000000Z",
-    "updated_at": "2024-01-01T00:00:00.000000Z"
-}
-```
-
-### Contoh Response Error 404
-
-```json
-{
-    "message": "Employee not found"
-}
-```
-
----
-
-## ✨ Fitur Aplikasi
-
-### Backend
-- ✅ RESTful API dengan Laravel
-- ✅ Validasi input (`nama`, `alamat` wajib diisi; `divisi` hanya `KASIR`, `KOKI`, atau `WAITER`)
-- ✅ Response format JSON di semua endpoint
-- ✅ Handling error 404 jika data tidak ditemukan
-
-### Frontend
-- ✅ **Tabel data** — menampilkan daftar employee secara rapi dengan pagination
-- ✅ **Tambah data** — form modal dengan dropdown pilihan divisi
-- ✅ **Edit data** — form pre-filled dengan data lama saat tombol Edit diklik
-- ✅ **Hapus data** — pop-up konfirmasi sebelum data benar-benar dihapus
-- ✅ **Validasi form** — pesan error merah jika field wajib dikosongkan
-- ✅ **Toast notifikasi** — notifikasi sukses/gagal setelah setiap aksi
-- ✅ **Fitur pencarian** — filter data berdasarkan nama secara real-time
-
----
-
-## 🗃️ Script Migrasi Database (Manual)
-
-Jika tidak menggunakan Laravel migration, jalankan SQL berikut secara manual:
-
-```sql
-CREATE TABLE employees (
-    id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    nama        VARCHAR(255) NOT NULL,
-    alamat      TEXT NOT NULL,
-    divisi      ENUM('KASIR', 'KOKI', 'WAITER') NOT NULL,
-    created_at  TIMESTAMP NULL DEFAULT NULL,
-    updated_at  TIMESTAMP NULL DEFAULT NULL
-);
-```
-
----
-
-## 🛠️ Troubleshooting
-
-| Masalah | Solusi |
-|---|---|
-| `SQLSTATE: Connection refused` | Pastikan MySQL sudah berjalan |
-| `Class not found` | Jalankan `composer dump-autoload` |
-| API tidak bisa diakses dari frontend | Pastikan CORS diaktifkan di Laravel (`config/cors.php`) |
-| Halaman kosong / data tidak muncul | Buka DevTools → Console, periksa error fetch API |
-| `php artisan serve` port sudah digunakan | Gunakan `php artisan serve --port=8001` |
-
----
-
-## 📌 Catatan Tambahan
-
-- Aplikasi ini **hanya mengimplementasikan fitur Employee**. Menu Customer dan Produk tersedia di UI namun belum terhubung ke API.
-- Untuk mengaktifkan CORS agar frontend HTML bisa mengakses API Laravel, pastikan package `fruitcake/laravel-cors` atau konfigurasi bawaan Laravel sudah diaktifkan.
-- File frontend (`index.html`) bersifat **single-page** dan tidak memerlukan framework tambahan.
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
